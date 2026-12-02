@@ -91,8 +91,38 @@ const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelect
 function showPage(n){current=Math.max(0,Math.min(4,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));nav.forEach((b,i)=>b.classList.toggle('active',i===current));document.getElementById('progress').style.width=((current+1)*20)+'%';document.getElementById('pagecount').textContent=`Página ${current+1} de 5`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===4}
 nav.forEach(b=>b.addEventListener('click',()=>showPage(+b.dataset.page)));document.getElementById('prev').onclick=()=>showPage(current-1);document.getElementById('next').onclick=()=>showPage(current+1);
 const dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('revistaConectados',1);r.onupgradeneeded=()=>r.result.createObjectStore('audios');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
-async function saveAudio(i,blob){const db=await dbPromise;return new Promise((res,rej)=>{const tx=db.transaction('audios','readwrite');tx.objectStore('audios').put(blob,'page'+i);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
-async function getAudio(i){const db=await dbPromise;return new Promise((res,rej)=>{const r=db.transaction('audios').objectStore('audios').get('page'+i);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}async function downloadAudio(i){
+async function const SUPABASE_URL = 'https://ddtgzkjgpliojgdgrlox.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_2S-1BYbUl1QLfeMOOPuyHg_eu8H6qSq';
+
+async function saveAudio(i, blob) {
+  const response = await fetch(
+    `${SUPABASE_URL}/storage/v1/object/audios/page${i}.webm`,
+    {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${SUPABASE_KEY}`,
+        'apikey': SUPABASE_KEY,
+        'Content-Type': blob.type || 'audio/webm',
+        'x-upsert': 'true'
+      },
+      body: blob
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error('No se pudo subir el audio');
+  }
+}
+
+async function getAudio(i) {
+  const response = await fetch(
+    `${SUPABASE_URL}/storage/v1/object/public/audios/page${i}.webm`
+  );
+
+  if (!response.ok) return null;
+  return await response.blob();
+}(i,blob){const db=await dbPromise;return new Promise((res,rej)=>{const tx=db.transaction('audios','readwrite');tx.objectStore('audios').put(blob,'page'+i);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function (i){const db=await dbPromise;return new Promise((res,rej)=>{const r=db.transaction('audios').objectStore('audios').get('page'+i);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}async function downloadAudio(i){
   const blob=await getAudio(i);
   if(!blob){
     alert('Primero graba un audio.');
