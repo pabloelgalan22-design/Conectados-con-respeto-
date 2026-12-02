@@ -83,12 +83,33 @@ textarea{min-height:90px} .progress{height:8px;background:#e2e8f0;border-radius:
 <div class="avatar-wrap"><div class="avatar" id="avatar4"><div class="head"><div class="hair"></div><div class="eye"></div><div class="mouth"></div></div><div class="body"></div></div><div><b>Audio de esta página</b><div class="controls"><button class="action" onclick="startRec(4)">🎙️ Grabar</button><button class="action" onclick="stopRec(4)">⏹️ Detener</button><button class="action" onclick="playRec(4)">▶️ Escuchar</button><button class="action" onclick="downloadAudio(4)">⬇️ Descargar audio</button></div><div class="audio-status" id="status4">Aún no hay audio guardado.</div></div></div>
 <div class="tip"><b>Mi compromiso:</b> pienso antes de publicar, respeto a los demás y no comparto contenido que pueda lastimar.</div>
 </section>
+  <section class="page">
+  <div class="kicker">05 · Comparte</div>
+  <h2>🔗 Enlaces y códigos QR</h2>
+
+  <div class="panel">
+    <h3>🌐 Nuestra revista digital</h3>
+    <p>Visita y comparte Conectados con respeto.</p>
+
+    <a href="https://pabloelgalan22-design.github.io/Conectados-con-respeto-/" target="_blank">
+      Abrir revista
+    </a>
+
+    <h3>📱 Escanea nuestro código QR</h3>
+
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https%3A%2F%2Fpabloelgalan22-design.github.io%2FConectados-con-respeto-%2F" alt="Código QR de la revista" width="250">
+  </div>
+
+  <div class="tip">
+    ¡Comparte nuestra revista y promovamos el respeto digital!
+  </div>
+  </section>
 <div class="controls" style="justify-content:space-between"><button class="action" id="prev">← Anterior</button><span id="pagecount">Página 1 de 5</span><button class="action" id="next">Siguiente →</button></div>
 </main><footer>💜 Conectados con respeto · Usa la tecnología para construir, no para lastimar.</footer>
 <script>
 let current=0,recorder=null,chunks=[],recordingPage=null,playingAudio=null;
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('nav button')];
-function showPage(n){current=Math.max(0,Math.min(4,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));nav.forEach((b,i)=>b.classList.toggle('active',i===current));document.getElementById('progress').style.width=((current+1)*20)+'%';document.getElementById('pagecount').textContent=`Página ${current+1} de 5`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===4}
+function showPage(n){current=Math.max(0,Math.min(5,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));nav.forEach((b,i)=>b.classList.toggle('active',i===current));document.getElementById('progress').style.width=((current+1)*100/6)+'%';document.getElementById('pagecount').textContent=`Página ${current+1} de 6`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===5}
 nav.forEach(b=>b.addEventListener('click',()=>showPage(+b.dataset.page)));document.getElementById('prev').onclick=()=>showPage(current-1);document.getElementById('next').onclick=()=>showPage(current+1);
 const dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('revistaConectados',1);r.onupgradeneeded=()=>r.result.createObjectStore('audios');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
 const SUPABASE_URL = 'https://ddtgzkjgpliojgdgrlox.supabase.co';
