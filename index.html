@@ -136,25 +136,37 @@ async function downloadAudio(i){
   a.click();
   URL.revokeObjectURL(url);
   }
-async function startRec(i){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert('Tu navegador no permite grabar audio. Prueba con Chrome y concede permiso al micrófono.');return}try{if(recorder?.state==='recording')recorder.stop();const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recordingPage=i;recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=async()=>{
-const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
-stream.getTracks().forEach(t=>t.stop());
-document.getElementById('status'+i).textContent='⏳ Guardando audio...';
-try{
-await saveAudio(i,blob);document.getElementById('status'+i).textContent='✅ Audio guardado correctamente.';
-}catch(e){
-document.getElementById('status'+i).textContent='❌ Error al guardar el audio.';
-alert('No se pudo guardar. Revisa la conexión.');
-console.error(e);
-}
-};
-document.getElementById('status'+i).textContent='✅ Audio guardado correctamente.';
-}catch(e){
-document.getElementById('status'+i).textContent='❌ Error al guardar el audio.';
-alert('No se pudo guardar. Revisa la conexión.');
-console.error(e);
-}
-};recorder.start();document.getElementById('status'+i).textContent='🔴 Grabando… pulsa Detener al terminar.'}catch(e){alert('No se pudo acceder al micrófono. Revisa los permisos del navegador.')}} 
+async function startRec(i){
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+    alert('Tu navegador no permite grabar audio. Prueba con Chrome y concede permiso al micrófono.');
+    return;
+  }
+  try{
+    if(recorder?.state==='recording')recorder.stop();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];
+    recordingPage=i;
+    recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    recorder.onstop=async()=>{
+      const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+      stream.getTracks().forEach(t=>t.stop());
+      document.getElementById('status'+i).textContent='⏳ Guardando audio...';
+      try{
+        await saveAudio(i,blob);
+        document.getElementById('status'+i).textContent='✅ Audio guardado correctamente.';
+      }catch(e){
+        document.getElementById('status'+i).textContent='❌ Error al guardar el audio.';
+        alert('No se pudo guardar. Revisa la conexión.');
+        console.error(e);
+      }
+    };
+    recorder.start();
+    document.getElementById('status'+i).textContent='🔴 Grabando… pulsa Detener al terminar.';
+  }catch(e){
+    alert('No se pudo acceder al micrófono. Revisa los permisos del navegador.');
+  }
+} 
 function stopRec(i){if(recorder&&recorder.state==='recording'&&recordingPage===i)recorder.stop();else document.getElementById('status'+i).textContent='Primero inicia una grabación en esta página.'}
 async function playRec(i){const blob=await getAudio(i);if(!blob){document.getElementById('status'+i).textContent='Aún no hay audio guardado.';return}if(playingAudio){playingAudio.pause();document.querySelectorAll('.avatar').forEach(a=>a.classList.remove('talking'))}const url=URL.createObjectURL(blob),audio=new Audio(url);playingAudio=audio;const av=document.getElementById('avatar'+i);audio.onplay=()=>av.classList.add('talking');audio.onended=()=>{av.classList.remove('talking');URL.revokeObjectURL(url)};audio.onpause=()=>av.classList.remove('talking');audio.play();document.getElementById('status'+i).textContent='▶️ Reproduciendo tu voz…'}
 document.getElementById('reflection').addEventListener('submit',e=>{e.preventDefault();localStorage.setItem('reflexionRevista',JSON.stringify({a:document.getElementById('answer1').value,b:document.getElementById('answer2').value}));document.getElementById('formstatus').textContent='✅ Respuestas guardadas en este dispositivo.'});
