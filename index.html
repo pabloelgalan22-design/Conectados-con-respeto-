@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conectados con respeto | Revista digital</title>
+<style>
+:root{--navy:#172554;--pink:#ff4fa3;--cyan:#31d7e8;--yellow:#ffd84d;--paper:#fffdf7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:linear-gradient(135deg,#dffaff,#fce7f3);color:#18213b}
+header{padding:22px 16px;text-align:center;background:linear-gradient(110deg,#5427a8,#ec4899);color:white}
+header h1{margin:4px 0;font-size:clamp(1.8rem,5vw,3rem)}header p{margin:6px}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;background:#172554;position:sticky;top:0;z-index:5}
+nav button,.action{border:0;border-radius:999px;padding:10px 15px;font-weight:800;cursor:pointer;background:var(--yellow);color:#172554}
+nav button.active{background:var(--cyan)}main{max-width:1050px;margin:22px auto;padding:0 14px}
+.page{display:none;background:var(--paper);border-radius:24px;padding:clamp(18px,4vw,34px);box-shadow:0 12px 35px #29345b25;overflow:hidden;min-height:65vh}
+.page.active{display:block;animation:appear .35s ease}@keyframes appear{from{opacity:.2;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{color:#a21caf;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);color:#5427a8;margin:.2em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;align-items:center}
+.panel{background:#f0f9ff;border:2px solid #bae6fd;border-radius:18px;padding:16px}
+.tip{background:#fff1f2;border-left:6px solid var(--pink);padding:14px;border-radius:12px}
+.scene{height:210px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(#78dcff 0 65%,#72cf82 65%);margin:15px 0}
+.sun{position:absolute;right:12%;top:18px;width:58px;height:58px;border-radius:50%;background:#ffe66d;box-shadow:0 0 35px #fff3a4}
+.cloud{position:absolute;top:45px;left:15%;font-size:42px;animation:drift 8s ease-in-out infinite alternate}
+.hill{position:absolute;bottom:-55px;width:65%;height:130px;border-radius:50%;background:#43b66b}.hill.two{right:-10%;background:#2f9e64}
+@keyframes drift{to{transform:translateX(100px)}}
+.avatar-wrap{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;background:#f5f3ff;border-radius:18px;padding:14px}
+.avatar{width:132px;height:150px;position:relative;animation:bob 2.2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.head{position:absolute;width:112px;height:112px;left:10px;top:0;background:#f3bd91;border-radius:48% 48% 45% 45%;border:4px solid #26345e}
+.hair{position:absolute;top:-4px;left:9px;width:114px;height:43px;background:#35221b;border-radius:55% 55% 25% 25%;z-index:2}
+.eye{position:absolute;top:48px;left:34px;width:9px;height:12px;border-radius:50%;background:#172554;box-shadow:38px 0 #172554}
+.mouth{position:absolute;top:75px;left:48px;width:22px;height:7px;border-radius:0 0 15px 15px;background:#9b3151;z-index:3}
+.avatar.talking .mouth{height:21px;top:69px;animation:talk .18s infinite alternate}
+@keyframes talk{to{height:5px}}
+.body{position:absolute;bottom:0;left:0;width:132px;height:54px;border:4px solid #26345e;border-radius:35px 35px 18px 18px;background:#31b7d4}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+small,.muted{color:#5b6478}.audio-status{font-size:.9rem;color:#4b5563}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{padding:16px;border-radius:16px;background:#fff7d6;border:2px solid #fde68a}
+footer{text-align:center;padding:24px;color:#394260}
+input,textarea{width:100%;padding:11px;border:2px solid #cbd5e1;border-radius:10px;margin:5px 0 12px;font:inherit}
+textarea{min-height:90px} .progress{height:8px;background:#e2e8f0;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#ec4899);width:20%;transition:width .3s}
+@media(max-width:600px){nav{position:static}.page{min-height:unset}}
+</style></head>
+<body>
+<header><div>🌈 REVISTA DIGITAL ESCOLAR</div><h1>Conectados con respeto</h1><p>Prevenir el ciberacoso empieza con nuestras decisiones.</p></header>
+<nav id="nav">
+<button class="active" data-page="0">Portada</button><button data-page="1">¿Qué es?</button><button data-page="2">Señales y acciones</button><button data-page="3">Escenarios</button><button data-page="4">Participa</button>
+</nav>
+<main>
+<div class="progress"><span id="progress"></span></div>
+<section class="page active">
+<div class="kicker">Edición especial · convivencia digital</div><h2>¡Que internet sea un lugar seguro para todos!</h2>
+<div class="grid"><div><p>Las redes, los juegos y los chats nos ayudan a compartir. También tenemos la responsabilidad de tratar a las demás personas con respeto.</p><div class="tip"><b>Idea clave:</b> detrás de cada pantalla hay una persona con sentimientos.</div></div>
+<div class="scene" aria-label="Escenario animado de un parque"><div class="sun"></div><div class="cloud">☁️</div><div class="hill"></div><div class="hill two"></div><div style="position:absolute;bottom:12px;left:42%;font-size:42px;animation:bob 2s infinite">🧑‍🤝‍🧑</div></div></div>
+<div class="avatar-wrap"><div class="avatar" id="avatar0"><div class="head"><div class="hair"></div><div class="eye"></div><div class="mouth"></div></div><div class="body"></div></div><div><b>Tu presentador/a</b><p>Graba tu explicación para esta página:</p><div class="controls"><button class="action" onclick="startRec(0)">🎙️ Grabar</button><button class="action" onclick="stopRec(0)">⏹️ Detener</button><button class="action" onclick="playRec(0)">▶️ Escuchar</button></div><div class="audio-status" id="status0">Aún no hay audio guardado.</div></div></div>
+</section>
+<section class="page">
+<div class="kicker">01 · Aprende</div><h2>¿Qué es el ciberacoso?</h2>
+<p>Es el uso de medios digitales para molestar, humillar, amenazar o hacer daño repetidamente a otra persona. Puede ocurrir en redes sociales, videojuegos, chats o plataformas escolares.</p>
+<div class="cards"><div class="card"><h3>💬 Mensajes hirientes</h3><p>Enviar insultos o comentarios para lastimar.</p></div><div class="card"><h3>📸 Compartir sin permiso</h3><p>Difundir fotos, videos o información privada sin autorización.</p></div><div class="card"><h3>🚫 Excluir a propósito</h3><p>Organizar acciones digitales para humillar o aislar a alguien.</p></div></div>
+<div class="tip">Una broma deja de ser divertida cuando lastima, incomoda o no se detiene.</div>
+<div class="avatar-wrap"><div class="avatar" id="avatar1"><div class="head"><div class="hair"></div><div class="eye"></div><div class="mouth"></div></div><div class="body"></div></div><div><b>Audio de esta página</b><div class="controls"><button class="action" onclick="startRec(1)">🎙️ Grabar</button><button class="action" onclick="stopRec(1)">⏹️ Detener</button><button class="action" onclick="playRec(1)">▶️ Escuchar</button></div><div class="audio-status" id="status1">Aún no hay audio guardado.</div></div></div>
+</section>
+<section class="page">
+<div class="kicker">02 · Reconoce y actúa</div><h2>¿Qué puedes hacer?</h2>
+<div class="grid"><div><h3>🔎 Señales de alerta</h3><ul><li>Recibir mensajes ofensivos repetidos.</li><li>Sentir miedo o preocupación al conectarse.</li><li>Que compartan contenido personal sin permiso.</li></ul></div><div><h3>🛡️ Pasos para actuar</h3><ol><li>No respondas con más agresiones.</li><li>Guarda pruebas, como capturas de pantalla.</li><li>Bloquea y reporta la cuenta.</li><li>Cuéntaselo a una persona adulta de confianza.</li></ol></div></div>
+<div class="tip"><b>Recuerda:</b> pedir ayuda no es acusar; es cuidar tu seguridad y la de los demás.</div>
+<div class="avatar-wrap"><div class="avatar" id="avatar2"><div class="head"><div class="hair"></div><div class="eye"></div><div class="mouth"></div></div><div class="body"></div></div><div><b>Audio de esta página</b><div class="controls"><button class="action" onclick="startRec(2)">🎙️ Grabar</button><button class="action" onclick="stopRec(2)">⏹️ Detener</button><button class="action" onclick="playRec(2)">▶️ Escuchar</button></div><div class="audio-status" id="status2">Aún no hay audio guardado.</div></div></div>
+</section>
+<section class="page">
+<div class="kicker">03 · Ponte en situación</div><h2>Escenarios: ¿cómo responderías?</h2>
+<div class="scene"><div class="sun"></div><div class="cloud">☁️</div><div class="hill"></div><div class="hill two"></div><div style="position:absolute;bottom:15px;left:12%;font-size:42px">📱</div><div style="position:absolute;bottom:15px;right:16%;font-size:42px">💬</div></div>
+<div class="panel"><b>Escenario A:</b> En un grupo comparten un meme que se burla de un compañero. ¿Qué sería lo más respetuoso?<p>Piensa: no compartirlo, apoyar a la persona y avisar a alguien de confianza.</p></div>
+<div class="panel" style="margin-top:12px"><b>Escenario B:</b> Alguien te envía mensajes ofensivos en un videojuego. ¿Qué puedes hacer?<p>Piensa: no entrar en discusiones, bloquear/reportar y pedir ayuda.</p></div>
+<div class="avatar-wrap"><div class="avatar" id="avatar3"><div class="head"><div class="hair"></div><div class="eye"></div><div class="mouth"></div></div><div class="body"></div></div><div><b>Audio de esta página</b><div class="controls"><button class="action" onclick="startRec(3)">🎙️ Grabar</button><button class="action" onclick="stopRec(3)">⏹️ Detener</button><button class="action" onclick="playRec(3)">▶️ Escuchar</button></div><div class="audio-status" id="status3">Aún no hay audio guardado.</div></div></div>
+</section>
+<section class="page">
+<div class="kicker">04 · Participa</div><h2>Compromiso por una comunidad digital segura</h2>
+<p>Completa esta pequeña reflexión. Tus respuestas se guardan en este dispositivo.</p>
+<form id="reflection"><label>¿Qué aprendiste sobre el ciberacoso?</label><textarea id="answer1" required></textarea><label>¿Qué acción harías para ayudar?</label><textarea id="answer2" required></textarea><button class="action" type="submit">Guardar respuestas</button><p id="formstatus" class="audio-status"></p></form>
+<div class="panel"><h3>📝 Formulario: Conectados con respeto</h3><p>Responde las 5 preguntas sobre prevención del ciberacoso.</p><div style="width:100%;overflow:hidden;border-radius:14px;background:white"><iframe title="Formulario Conectados con respeto" src="https://docs.google.com/forms/d/e/1FAIpQLScTYMj0lX6khee6Iy3NHpfr9R7PtRqYoYzF2v0xDr7PCM3PnQ/viewform?embedded=true" width="100%" height="850" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe></div><p><a href="https://docs.google.com/forms/d/e/1FAIpQLScTYMj0lX6khee6Iy3NHpfr9R7PtRqYoYzF2v0xDr7PCM3PnQ/viewform?usp=publish-editor" target="_blank" rel="noopener">Abrir el formulario en una pestaña nueva ↗</a></p></div>
+<div class="avatar-wrap"><div class="avatar" id="avatar4"><div class="head"><div class="hair"></div><div class="eye"></div><div class="mouth"></div></div><div class="body"></div></div><div><b>Audio de esta página</b><div class="controls"><button class="action" onclick="startRec(4)">🎙️ Grabar</button><button class="action" onclick="stopRec(4)">⏹️ Detener</button><button class="action" onclick="playRec(4)">▶️ Escuchar</button></div><div class="audio-status" id="status4">Aún no hay audio guardado.</div></div></div>
+<div class="tip"><b>Mi compromiso:</b> pienso antes de publicar, respeto a los demás y no comparto contenido que pueda lastimar.</div>
+</section>
+<div class="controls" style="justify-content:space-between"><button class="action" id="prev">← Anterior</button><span id="pagecount">Página 1 de 5</span><button class="action" id="next">Siguiente →</button></div>
+</main><footer>💜 Conectados con respeto · Usa la tecnología para construir, no para lastimar.</footer>
+<script>
+let current=0,recorder=null,chunks=[],recordingPage=null,playingAudio=null;
+const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('nav button')];
+function showPage(n){current=Math.max(0,Math.min(4,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));nav.forEach((b,i)=>b.classList.toggle('active',i===current));document.getElementById('progress').style.width=((current+1)*20)+'%';document.getElementById('pagecount').textContent=`Página ${current+1} de 5`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===4}
+nav.forEach(b=>b.addEventListener('click',()=>showPage(+b.dataset.page)));document.getElementById('prev').onclick=()=>showPage(current-1);document.getElementById('next').onclick=()=>showPage(current+1);
+const dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('revistaConectados',1);r.onupgradeneeded=()=>r.result.createObjectStore('audios');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+async function saveAudio(i,blob){const db=await dbPromise;return new Promise((res,rej)=>{const tx=db.transaction('audios','readwrite');tx.objectStore('audios').put(blob,'page'+i);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function getAudio(i){const db=await dbPromise;return new Promise((res,rej)=>{const r=db.transaction('audios').objectStore('audios').get('page'+i);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function startRec(i){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){alert('Tu navegador no permite grabar audio. Prueba con Chrome y concede permiso al micrófono.');return}try{if(recorder?.state==='recording')recorder.stop();const stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recordingPage=i;recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=async()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});await saveAudio(i,blob);stream.getTracks().forEach(t=>t.stop());document.getElementById('status'+i).textContent='✅ Audio guardado en este dispositivo.'};recorder.start();document.getElementById('status'+i).textContent='🔴 Grabando… pulsa Detener al terminar.'}catch(e){alert('No se pudo acceder al micrófono. Revisa los permisos del navegador.')}} 
+function stopRec(i){if(recorder&&recorder.state==='recording'&&recordingPage===i)recorder.stop();else document.getElementById('status'+i).textContent='Primero inicia una grabación en esta página.'}
+async function playRec(i){const blob=await getAudio(i);if(!blob){document.getElementById('status'+i).textContent='Aún no hay audio guardado.';return}if(playingAudio){playingAudio.pause();document.querySelectorAll('.avatar').forEach(a=>a.classList.remove('talking'))}const url=URL.createObjectURL(blob),audio=new Audio(url);playingAudio=audio;const av=document.getElementById('avatar'+i);audio.onplay=()=>av.classList.add('talking');audio.onended=()=>{av.classList.remove('talking');URL.revokeObjectURL(url)};audio.onpause=()=>av.classList.remove('talking');audio.play();document.getElementById('status'+i).textContent='▶️ Reproduciendo tu voz…'}
+document.getElementById('reflection').addEventListener('submit',e=>{e.preventDefault();localStorage.setItem('reflexionRevista',JSON.stringify({a:document.getElementById('answer1').value,b:document.getElementById('answer2').value}));document.getElementById('formstatus').textContent='✅ Respuestas guardadas en este dispositivo.'});
+(async()=>{for(let i=0;i<5;i++){if(await getAudio(i))document.getElementById('status'+i).textContent='✅ Ya existe un audio guardado en este dispositivo.'}const saved=JSON.parse(localStorage.getItem('reflexionRevista')||'null');if(saved){document.getElementById('answer1').value=saved.a;document.getElementById('answer2').value=saved.b}})();showPage(0);
+</script></body></html>
