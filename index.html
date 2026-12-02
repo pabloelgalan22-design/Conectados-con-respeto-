@@ -91,7 +91,7 @@ const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelect
 function showPage(n){current=Math.max(0,Math.min(4,n));pages.forEach((p,i)=>p.classList.toggle('active',i===current));nav.forEach((b,i)=>b.classList.toggle('active',i===current));document.getElementById('progress').style.width=((current+1)*20)+'%';document.getElementById('pagecount').textContent=`Página ${current+1} de 5`;document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===4}
 nav.forEach(b=>b.addEventListener('click',()=>showPage(+b.dataset.page)));document.getElementById('prev').onclick=()=>showPage(current-1);document.getElementById('next').onclick=()=>showPage(current+1);
 const dbPromise=new Promise((resolve,reject)=>{const r=indexedDB.open('revistaConectados',1);r.onupgradeneeded=()=>r.result.createObjectStore('audios');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
-async function const SUPABASE_URL = 'https://ddtgzkjgpliojgdgrlox.supabase.co';
+const SUPABASE_URL = 'https://ddtgzkjgpliojgdgrlox.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_2S-1BYbUl1QLfeMOOPuyHg_eu8H6qSq';
 
 async function saveAudio(i, blob) {
