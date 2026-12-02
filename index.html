@@ -116,7 +116,7 @@ async function saveAudio(i, blob) {
 
 async function getAudio(i) {
   const response = await fetch(
-    `${SUPABASE_URL}/storage/v1/object/public/audios/page${i}.webm`
+    `${SUPABASE_URL}/storage/v1/object/public/Audios/page${i}.webm`
   );
 
   if (!response.ok) return null;
